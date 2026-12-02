@@ -6,8 +6,6 @@ Mit diesem Skill machst du aus deinen Folien eine Präsentation, bei der niemand
 
 Die Idee stammt von thelastboringslide.com. Die Seite hat mich so umgehauen, dass ich mir genau angeschaut habe, wie sie gebaut ist und wie sie erzählt. Daraus ist eine eigene kleine Engine geworden, plus ein Ablauf, mit dem Claude aus deinen Inhalten so eine Präsentation baut. Das Design übernimmt der Skill nicht, das machst du passend zu deiner Marke.
 
-Getestet habe ich das an einem echten Vortrag über Warmakquise: 35 Folien wurden zu 13 Szenen mit 48 Klicks. Die erste Fassung war zu schnell, Texte haben sich überlappt und standen nur kurz. Genau dafür gibt es jetzt ein Prüfskript, das jeden Klick automatisch durchspielt und meldet, wo etwas überlappt, abgeschnitten ist oder zu schnell wieder verschwindet.
-
 ## Was am Ende rauskommt
 
 - eine einzige HTML-Datei (rund 1 MB), die offline läuft, auch vom USB-Stick
@@ -15,6 +13,7 @@ Getestet habe ich das an einem echten Vortrag über Warmakquise: 35 Folien wurde
 - eine Übersicht aller Szenen, Autoplay, Schwarzbild, Vollbild
 - eine versteckte Zahl unten rechts, die die Geschichte mitläuft (bei mir die Temperatur von 4 ° auf 37 °)
 - immer 16:9, in jedem Fenster, ohne dass etwas abgeschnitten wird
+- ein Prüfskript, das jeden Klick automatisch durchspielt und meldet, wo etwas überlappt, abgeschnitten ist oder zu schnell wieder verschwindet
 
 ## Installation
 
