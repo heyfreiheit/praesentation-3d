@@ -13,7 +13,7 @@ for (const [w, h] of [[1440, 900], [1024, 768], [1600, 600]]) {
   await page.waitForFunction(() => window.ready === true);
   // Letzter Beat der zweiten Szene (oder der ersten, wenn es nur eine gibt)
   await page.evaluate(() => { const s = __deck.scenes[Math.min(1, __deck.scenes.length - 1)]; __deck.seek(s.id, s.beats.length - 1, 99); });
-  const box = await page.evaluate(() => { const r = document.getElementById('viewport').getBoundingClientRect(); const h = document.querySelector('.hud').getBoundingClientRect(); return { box: [r.x, r.y, r.width, r.height].map(Math.round), hud: [h.right, h.bottom].map(Math.round) }; });
+  const box = await page.evaluate(() => { const r = document.getElementById('viewport').getBoundingClientRect(); const h = (document.querySelector('.hud') || document.getElementById('viewport')).getBoundingClientRect(); return { box: [r.x, r.y, r.width, r.height].map(Math.round), hud: [h.right, h.bottom].map(Math.round) }; });
   console.log(w + 'x' + h, JSON.stringify(box));
   await page.screenshot({ path: `${dir}/pruefung/format-${w}x${h}.png` });
   await page.close();
