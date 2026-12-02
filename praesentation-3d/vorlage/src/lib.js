@@ -270,8 +270,9 @@ export function camPath(cam, list, ks, time = 0, drift = 0.12) {
   return _t;
 }
 
+// Boden ist in der Tiefe nach hinten geschoben (polygonOffset), damit Flächen knapp darüber nicht flackern.
 export function floor(scene, color = '#121214', size = 400) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshStandardMaterial({ color, roughness: 0.95, metalness: 0 }));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshStandardMaterial({ color, roughness: 0.95, metalness: 0, polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 16 }));
   m.rotation.x = -Math.PI / 2;
   scene.add(m);
   return m;

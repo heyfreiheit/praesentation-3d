@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node build.mjs",
     "pruefen": "node tools/pruefen.mjs",
-    "formate": "node tools/formate.mjs"
+    "formate": "node tools/formate.mjs",
+    "flackern": "node tools/flackern.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.0",

@@ -89,8 +89,9 @@ Erst die Maschine, dann das Auge. Nach jeder Änderung `node build.mjs`.
 
 1. `node tools/pruefen.mjs` (oder einzelne Szenen: `node tools/pruefen.mjs start beispiel`). Spielt jeden Beat über seine ganze Laufzeit im installierten Google Chrome bei 1280×720 und meldet `abgeschnitten`, `Rand`, `Überlappung` (Endzustand), `Überlappung unterwegs` (während Bewegung, bei fliegenden Elementen oft in Ordnung), `Temperatur` (Element auf der Zahl unten rechts), `blitzt` (Text erscheint und verschwindet im selben Beat) und `hell` (helles 3D hinter Text). Ziel: keine Meldungen außer bewusst gewollten. Bericht und Bilder liegen in `pruefung/`.
 2. `python3 tools/kontakt.py ende` und `python3 tools/kontakt.py mitte` erzeugen Kontaktbögen aller Beats. Ansehen. 3D, das über den Rand ragt oder unter Text liegt, findet nur das Auge.
-3. `node tools/formate.mjs` testet 16:10, 4:3 und ultrabreit (das Bild bleibt 16:9 mit Rändern) und klickt mit echten Tasten in Echtzeit durch.
-4. Notizen (`N`), Übersicht (`O`), Sprecherfenster (`P`) einmal öffnen.
+3. `node tools/flackern.mjs` (oder einzelne Szenen) rendert pro Beat 16 Bilder hintereinander und zählt Pixel, die hart hin und her springen. Die Kontaktbögen zeigen Standbilder, Flackern sieht man dort nie. Mehr als 50 Pixel in einem Beat ist echtes Flackern, meist Z-Fighting (siehe Fallstricke). Ein paar einzelne Pixel an Kanten sind normales Kantenflimmern.
+4. `node tools/formate.mjs` testet 16:10, 4:3 und ultrabreit (das Bild bleibt 16:9 mit Rändern) und klickt mit echten Tasten in Echtzeit durch.
+5. Notizen (`N`), Übersicht (`O`), Sprecherfenster (`P`) einmal öffnen.
 
 Im Browser von Hand: `__deck.seek('szene', beat, sekunde)`, `__deck.seekTrans('szene', 0.5)`, danach `__deck.stepFrozen(1/60)`.
 
@@ -107,4 +108,5 @@ Zum Schluss sagen, was geprüft ist und was nicht, und nach Feedback fragen. Typ
 - Ist das Browserfenster beim Laden versteckt, pausiert `requestAnimationFrame`. Das Aufwärmen wartet deshalb höchstens 60 ms pro Szene, das Prüfskript nutzt `stepFrozen`.
 - Manche eingebauten Browser öffnen keine `file://`-Pfade, schon gar nicht mit Umlauten. Fürs Prüfen das Playwright-Skript nehmen.
 - Sprechblasen, die mit einem Objekt fliegen, an dessen Flugweg heften und am Ziel stehen lassen.
+- **Z-Fighting:** Zwei Flächen fast auf derselben Höhe (ein Boden ein paar Zentimeter über dem Meer, ein Ufer, eine Scheibe auf dem Boden) flackern, sobald die Kamera weiter weg ist. Die Grafikkarte kann die Tiefe nicht mehr unterscheiden und entscheidet bei jeder kleinen Kamerabewegung neu, welche Fläche vorne ist. Weil die Kamera immer leicht atmet (`camPath` mit `drift`), flimmert dann die halbe Bildfläche. Lösung: Die untere, große Fläche (Meer, Grundboden) im Material mit `polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 16` nach hinten schieben, dann gewinnt jede Fläche darüber. Höher legen allein reicht auf Distanz oft nicht. Prüfen mit `node tools/flackern.mjs`.
 - `playwright-core` nutzt das installierte Google Chrome, kein eigener Browser-Download nötig. Liegt Chrome woanders, den Pfad in der Umgebungsvariable `CHROME_PATH` angeben.
